@@ -1,0 +1,165 @@
+[gd_scene load_steps=31 format=3 uid="uid://ds77vk2vmxpbx"]
+
+[ext_resource type="Texture2D" uid="uid://c7uy4ttv7lguh" path="res://textures/grass_block_group.png" id="1_rtdbq"]
+[ext_resource type="Texture2D" uid="uid://df5iqfi4k5dtv" path="res://textures/dirt_group.png" id="2_tsrj3"]
+[ext_resource type="Texture2D" uid="uid://cpvxow0ou55lt" path="res://textures/diamond_ore_group.png" id="3_g3olh"]
+[ext_resource type="Texture2D" uid="uid://b7d353fsjvk8c" path="res://textures/iron_ore_group.png" id="4_h1fiw"]
+[ext_resource type="Texture2D" uid="uid://codfv16blg0c0" path="res://textures/oak_leaves_group.png" id="5_2bke7"]
+[ext_resource type="Texture2D" uid="uid://k4qnke7fai8x" path="res://textures/oak_log_group.png" id="6_un5qa"]
+[ext_resource type="Texture2D" uid="uid://113nmio86lmb" path="res://textures/emerald_ore_group.png" id="7_hvsk6"]
+[ext_resource type="Texture2D" uid="uid://bgi3ii5451654" path="res://textures/redstone_ore_group.png" id="8_eyev5"]
+[ext_resource type="Texture2D" uid="uid://ron6y6q6ceet" path="res://textures/coal_ore_group.png" id="9_etlbd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yx4br"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m070m"]
+albedo_texture = ExtResource("1_rtdbq")
+texture_filter = 0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yx4br"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kwik3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_50cn0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q7o0o"]
+albedo_texture = ExtResource("2_tsrj3")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6my0b"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gnifb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_25it4"]
+albedo_texture = ExtResource("3_g3olh")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_dhsxy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ciq6"]
+albedo_texture = ExtResource("4_h1fiw")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_anpje"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lujud"]
+albedo_texture = ExtResource("5_2bke7")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_14i1j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pdr2d"]
+albedo_texture = ExtResource("6_un5qa")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_wihsv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8bpao"]
+albedo_texture = ExtResource("7_hvsk6")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_q7d3r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gd6iw"]
+albedo_texture = ExtResource("8_eyev5")
+texture_filter = 0
+stencil_flags = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_xkafs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mv45c"]
+albedo_texture = ExtResource("9_etlbd")
+texture_filter = 0
+
+[node name="Blocks" type="Node3D"]
+
+[node name="Grass" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7332516, 0.0036236644, -1.503504)
+mesh = SubResource("BoxMesh_yx4br")
+surface_material_override/0 = SubResource("StandardMaterial3D_m070m")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Grass"]
+physics_material_override = SubResource("PhysicsMaterial_yx4br")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass/StaticBody3D"]
+shape = SubResource("BoxShape3D_kwik3")
+
+[node name="Dirt" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7593025, 0.016535759, -0.4856696)
+mesh = SubResource("BoxMesh_50cn0")
+surface_material_override/0 = SubResource("StandardMaterial3D_q7o0o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Dirt"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dirt/StaticBody3D"]
+shape = SubResource("BoxShape3D_6my0b")
+
+[node name="DiaOre" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75003517, 0, 0.56735516)
+mesh = SubResource("BoxMesh_gnifb")
+surface_material_override/0 = SubResource("StandardMaterial3D_25it4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="DiaOre"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DiaOre/StaticBody3D"]
+shape = SubResource("BoxShape3D_6my0b")
+
+[node name="IronOre" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77512395, 0, 1.6333345)
+mesh = SubResource("BoxMesh_dhsxy")
+surface_material_override/0 = SubResource("StandardMaterial3D_8ciq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="IronOre"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IronOre/StaticBody3D"]
+shape = SubResource("BoxShape3D_6my0b")
+
+[node name="OakLeaves" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77169836, 0, 2.712987)
+mesh = SubResource("BoxMesh_anpje")
+surface_material_override/0 = SubResource("StandardMaterial3D_lujud")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="OakLeaves"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OakLeaves/StaticBody3D"]
+shape = SubResource("BoxShape3D_6my0b")
+
+[node name="OakLog" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7274445, 0, 3.8116024)
+mesh = SubResource("BoxMesh_14i1j")
+surface_material_override/0 = SubResource("StandardMaterial3D_pdr2d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="OakLog"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OakLog/StaticBody3D"]
+shape = SubResource("BoxShape3D_6my0b")
+
+[node name="EmeraldOre" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65414894, 0, 4.821762)
+mesh = SubResource("BoxMesh_wihsv")
+surface_material_override/0 = SubResource("StandardMaterial3D_8bpao")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="EmeraldOre"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EmeraldOre/StaticBody3D"]
+shape = SubResource("BoxShape3D_6my0b")
+
+[node name="RedstoneOre" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6556934, 0, 5.9418955)
+mesh = SubResource("BoxMesh_q7d3r")
+surface_material_override/0 = SubResource("StandardMaterial3D_gd6iw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="RedstoneOre"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RedstoneOre/StaticBody3D"]
+shape = SubResource("BoxShape3D_6my0b")
+
+[node name="CoalOre" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6597903, 0, 7.0219693)
+mesh = SubResource("BoxMesh_xkafs")
+surface_material_override/0 = SubResource("StandardMaterial3D_mv45c")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CoalOre"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoalOre/StaticBody3D"]
+shape = SubResource("BoxShape3D_6my0b")

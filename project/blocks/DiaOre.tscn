@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://dyvunxe3o4g1d"]
+
+[ext_resource type="Texture2D" uid="uid://cpvxow0ou55lt" path="res://textures/diamond_ore_group.png" id="1_dkte2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7wcmw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nln5p"]
+albedo_texture = ExtResource("1_dkte2")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ndfsl"]
+
+[node name="DiaOre" type="StaticBody3D" groups=["block"]]
+
+[node name="DiaOre" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7wcmw")
+surface_material_override/0 = SubResource("StandardMaterial3D_nln5p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_ndfsl")

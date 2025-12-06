@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://dsj37f04fobf8"]
+
+[ext_resource type="Texture2D" uid="uid://k4qnke7fai8x" path="res://textures/oak_log_group.png" id="1_2xktg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bndjt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7q6ae"]
+albedo_texture = ExtResource("1_2xktg")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nlvf1"]
+
+[node name="Log" type="StaticBody3D" groups=["block"]]
+
+[node name="OakLog" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_bndjt")
+surface_material_override/0 = SubResource("StandardMaterial3D_7q6ae")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_nlvf1")

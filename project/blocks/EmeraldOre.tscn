@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://bhgkn18k5ykl0"]
+
+[ext_resource type="Texture2D" uid="uid://113nmio86lmb" path="res://textures/emerald_ore_group.png" id="1_p5xap"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0wk8e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mvfrq"]
+albedo_texture = ExtResource("1_p5xap")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aqwai"]
+
+[node name="EmeraldOre" type="StaticBody3D" groups=["block"]]
+
+[node name="EmeraldOre" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_0wk8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_mvfrq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_aqwai")

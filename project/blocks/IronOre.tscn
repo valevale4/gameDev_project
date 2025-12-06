@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://bxe8inhiblbpj"]
+
+[ext_resource type="Texture2D" uid="uid://b7d353fsjvk8c" path="res://textures/iron_ore_group.png" id="1_gfq7a"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3xb7m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0h5rx"]
+albedo_texture = ExtResource("1_gfq7a")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ggqg5"]
+
+[node name="IronOre" type="StaticBody3D" groups=["block"]]
+
+[node name="IronOre" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3xb7m")
+surface_material_override/0 = SubResource("StandardMaterial3D_0h5rx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_ggqg5")

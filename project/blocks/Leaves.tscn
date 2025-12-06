@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://c5v3e4ngxtdfe"]
+
+[ext_resource type="Texture2D" uid="uid://codfv16blg0c0" path="res://textures/oak_leaves_group.png" id="1_o6yd8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8m0k6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qume1"]
+albedo_texture = ExtResource("1_o6yd8")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_na8qx"]
+
+[node name="Leaves" type="StaticBody3D" groups=["block"]]
+
+[node name="OakLeaves" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8m0k6")
+surface_material_override/0 = SubResource("StandardMaterial3D_qume1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_na8qx")

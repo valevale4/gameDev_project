@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://qitfibh7c7le"]
+
+[ext_resource type="Texture2D" uid="uid://c7uy4ttv7lguh" path="res://textures/grass_block_group.png" id="1_6my0b"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yx4br"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kwik3"]
+albedo_texture = ExtResource("1_6my0b")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l2nng"]
+
+[node name="Grass" type="StaticBody3D" groups=["block"]]
+
+[node name="Grass" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_yx4br")
+surface_material_override/0 = SubResource("StandardMaterial3D_kwik3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_l2nng")

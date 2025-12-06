@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://c54ocg1e2egdx"]
+
+[ext_resource type="Texture2D" uid="uid://df5iqfi4k5dtv" path="res://textures/dirt_group.png" id="1_epu1g"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rxbux"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c6a6c"]
+albedo_texture = ExtResource("1_epu1g")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0gjbw"]
+
+[node name="Dirt" type="StaticBody3D" groups=["block"]]
+
+[node name="Dirt" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_rxbux")
+surface_material_override/0 = SubResource("StandardMaterial3D_c6a6c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_0gjbw")

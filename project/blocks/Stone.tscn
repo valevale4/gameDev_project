@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://3fai70kpus03"]
+
+[ext_resource type="Texture2D" uid="uid://41rfnwi6edsr" path="res://textures/stone_group.png" id="1_p7os3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_302yd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8cva"]
+albedo_texture = ExtResource("1_p7os3")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_74iuv"]
+
+[node name="Stone" type="StaticBody3D" groups=["block"]]
+
+[node name="Stone" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_302yd")
+surface_material_override/0 = SubResource("StandardMaterial3D_t8cva")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_74iuv")

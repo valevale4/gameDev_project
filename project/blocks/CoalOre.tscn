@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://sg55la04tvdk"]
+
+[ext_resource type="Texture2D" uid="uid://ron6y6q6ceet" path="res://textures/coal_ore_group.png" id="1_cdtwg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mwop3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m3fyr"]
+albedo_texture = ExtResource("1_cdtwg")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4gl62"]
+
+[node name="CoalOre" type="StaticBody3D" groups=["block"]]
+
+[node name="CoalOre" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_mwop3")
+surface_material_override/0 = SubResource("StandardMaterial3D_m3fyr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_4gl62")

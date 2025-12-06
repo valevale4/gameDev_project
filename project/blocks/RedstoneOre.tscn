@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://d2vxfw55n11vm"]
+
+[ext_resource type="Texture2D" uid="uid://bgi3ii5451654" path="res://textures/redstone_ore_group.png" id="1_r777h"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ayhqf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mvhjw"]
+albedo_texture = ExtResource("1_r777h")
+texture_filter = 0
+stencil_flags = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5u744"]
+
+[node name="RedstoneOre" type="StaticBody3D" groups=["block"]]
+
+[node name="RedstoneOre" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_ayhqf")
+surface_material_override/0 = SubResource("StandardMaterial3D_mvhjw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_5u744")
